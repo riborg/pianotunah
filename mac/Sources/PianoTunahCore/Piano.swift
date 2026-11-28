@@ -50,6 +50,8 @@ public struct Piano: Codable, Sendable, Equatable {
     public var keys: [Int: Measurement]
     /// The measured inharmonicity B, by key.
     public var inharmonicity: [Int: Double]
+    /// The partials B was measured from, by key: Hz by partial number.
+    public var partialHz: [Int: [Int: Double]]
     /// The partial chosen for a key, where it is not the default one.
     public var partials: [Int: Int]
     /// Where the tuning order is in the current pass.
@@ -81,6 +83,7 @@ public struct Piano: Codable, Sendable, Equatable {
         unknownSettings = [:]
         keys = [:]
         inharmonicity = [:]
+        partialHz = [:]
         partials = [:]
         order = .start
         history = []
@@ -237,7 +240,7 @@ extension Piano {
     /// The fields of the document the app knows; every other field is kept
     /// in `unknownFields`.
     static let knownFields: [String] = [
-        "id", "name", "notes", "createdAt", "updatedAt", "settings", "inharmonicity", "partials", "keys",
+        "id", "name", "notes", "createdAt", "updatedAt", "settings", "inharmonicity", "partialHz", "partials", "keys",
         "passStartedAt", "order", "rev", "history",
     ]
 
@@ -256,7 +259,7 @@ extension Piano {
     /// long as the field is not changed. Two exceptions:
     /// - an id or a timestamp (createdAt, updatedAt, passStartedAt) that is
     ///   not a string counts as missing, so a new one is made and written;
-    /// - in `keys`, `inharmonicity` and `partials`, an entry that cannot be
+    /// - in `keys`, `inharmonicity`, `partialHz` and `partials`, an entry that cannot be
     ///   read (a key that is not a whole number, an entry of the wrong kind)
     ///   is written back only while that whole field is unchanged, and keys
     ///   such as "05" and "5" are the same key, the last one read winning.
@@ -299,6 +302,17 @@ extension Piano {
         inharmonicity = byKey("inharmonicity") { v in
             let b = v.jsNumber
             return b.isNaN ? nil : b
+        }
+        // A key's partials as far as they can be read; with none readable
+        // the entry cannot be read, so the app never writes an empty one.
+        partialHz = byKey("partialHz") { v in
+            v.object.flatMap { o in
+                var out: [Int: Double] = [:]
+                for (n, x) in o {
+                    if let n = Int(n), case let hz = x.jsNumber, !hz.isNaN { out[n] = hz }
+                }
+                return out.isEmpty ? nil : out
+            }
         }
         partials = byKey("partials", wholeNumber)
         order = position(object["order"])
@@ -382,6 +396,7 @@ extension Piano {
             "updatedAt": .string(updatedAt),
             "settings": .object(unknownSettings.merging(settingsJSON(settings)) { _, known in known }),
             "inharmonicity": map(inharmonicity, number),
+            "partialHz": map(partialHz) { map($0, number) },
             "partials": map(partials) { .number(Double($0)) },
             "keys": map(keys, \.json),
             "passStartedAt": .string(passStartedAt),

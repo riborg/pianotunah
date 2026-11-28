@@ -67,6 +67,7 @@ extension Engine {
         if needsB(k), let bs = survey?.bs, bs.count < Survey.bReadings,
            let r = A.inharmonicity(f1: f1, bGuess: targets.inharmonicity[k]) {
             survey?.bs.append(r.b)
+            survey?.ps.append(r.points)
         }
         guard let sk = survey, sk.isDone(needsB: needsB(k), surveyPlan) else { return emit(.survey) }
 
@@ -83,7 +84,7 @@ extension Engine {
         rec.mapped = true
         piano.keys[k] = rec
         if sk.bs.count >= 3 {
-            storeB(k, median(sk.bs))
+            storeB(k, median(sk.bs), sk.ps)
         } else {
             emit(.dirty)
             recompute()

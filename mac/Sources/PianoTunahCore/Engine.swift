@@ -120,6 +120,8 @@ public final class Engine {
     public internal(set) var ref = false
     /// B readings of the manual measurement.
     public internal(set) var bReadings: [Double] = []
+    /// The partials of each fit in ``bReadings``, saved with B.
+    public internal(set) var bPartials: [[Analyzer.PartialPoint]] = []
     /// Attacks heard, see ``PendingJump``.
     public internal(set) var attacks = 0
     public internal(set) var inAttack = false
@@ -406,6 +408,7 @@ public final class Engine {
         strobe = []
         strobeReadings = [[], []]
         bReadings = []
+        bPartials = []
         autoFrames = 0
         resetBeating()
     }
@@ -429,6 +432,7 @@ public final class Engine {
         survey = m == .survey ? Survey.KeyState() : nil
         run = m == .survey ? newRun() : nil
         bReadings = []
+        bPartials = []
         if m == .survey, let k = nextPending(0) { selectKey(k, manual: false) }
         emit(.mode(m))
     }
@@ -630,6 +634,7 @@ public final class Engine {
         let f1 = T.frequency[k] * pow(2, raw / 1200)
         if !ref, let mb = measureB, mb.key == k, let r = A.inharmonicity(f1: f1, bGuess: T.inharmonicity[k]) {
             bReadings.append(r.b)
+            bPartials.append(r.points)
         }
         if survey != nil && !ref { collectSurvey(A, k, m.frequency, f1, raw) }
         if let mb = measureB, now > mb.until { finishMeasureB() }
@@ -719,9 +724,13 @@ public final class Engine {
         emit(.saved(k))
     }
 
-    func storeB(_ k: Int, _ b: Double) {
+    /// `sets`: the partials of each fit behind B, kept as `partialHz`.
+    func storeB(_ k: Int, _ b: Double, _ sets: [[Analyzer.PartialPoint]] = []) {
         log("B \(noteName(k)) = \(jsToExponential(b, 2))")
         piano.inharmonicity[k] = toPrecision4(b)
+        // Partials from an earlier B would not belong to this one.
+        let hz = partialMedians(sets)
+        piano.partialHz[k] = hz.isEmpty ? nil : hz
         emit(.dirty)
         recompute()
     }
@@ -732,6 +741,7 @@ public final class Engine {
     @discardableResult
     public func startMeasureB(now: Double) -> MeasureBRun {
         bReadings = []
+        bPartials = []
         let mb = MeasureBRun(key: key, until: now + 4000)
         measureB = mb
         emit(.measureB(on: true))
@@ -747,11 +757,12 @@ public final class Engine {
         emit(.measureB(on: false))
         if bReadings.count >= 3 {
             let b = median(bReadings)
-            storeB(k, b)
+            storeB(k, b, bPartials)
             emit(.message(bBad.contains(k) ? .bOutlier(key: k, b: b) : .bMeasured(key: k, b: b)))
         } else {
             emit(.message(.bFailed))
         }
         bReadings = []
+        bPartials = []
     }
 }

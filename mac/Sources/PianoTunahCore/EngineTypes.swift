@@ -281,6 +281,11 @@ func logCents(_ c: Double, _ d: Int = 1) -> String {
 
 /// JS `Number(x.toPrecision(4))`: x to four significant digits.
 func toPrecision4(_ x: Double) -> Double {
+    toPrecision(x, 4)
+}
+
+/// JS `Number(x.toPrecision(digits))`: x to that many significant digits.
+func toPrecision(_ x: Double, _ digits: Int) -> Double {
     guard x.isFinite else { return x }
-    return Double(jsToExponential(x, 3)) ?? x
+    return Double(jsToExponential(x, digits - 1)) ?? x
 }

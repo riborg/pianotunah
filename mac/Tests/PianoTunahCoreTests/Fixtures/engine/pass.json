@@ -29,6 +29,7 @@
       "unisons": "one"
     },
     "inharmonicity": {},
+    "partialHz": {},
     "partials": {},
     "keys": {
       "40": {"hz": 261.4972468951461, "n": 1, "bhz": 259.9160560384577, "bn": 1, "at": 1793404800000},

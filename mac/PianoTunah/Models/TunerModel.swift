@@ -122,6 +122,8 @@ struct EngineChanges: Sendable {
     var serial = 0
     var keys: [Int: Piano.Measurement]
     var inharmonicity: [Int: Double]
+    /// The partials B was measured from (key → n → Hz), exported with it.
+    var partialHz: [Int: [Int: Double]]
     var partials: [Int: Int]
     var settings: PianoTunahCore.Settings
     var order: TuningOrder.Position
@@ -132,6 +134,7 @@ struct EngineChanges: Sendable {
         pianoID = p.id
         keys = p.keys
         inharmonicity = p.inharmonicity
+        partialHz = p.partialHz
         partials = p.partials
         settings = p.settings
         order = p.order
@@ -142,6 +145,7 @@ struct EngineChanges: Sendable {
     func apply(to p: inout Piano) {
         p.keys = keys
         p.inharmonicity = inharmonicity
+        p.partialHz = partialHz
         p.partials = partials
         p.settings = settings
         p.order = order

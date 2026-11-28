@@ -35,7 +35,7 @@ export function nextPending(run, plan, top, k) {
 // The quick plan exists for B, so it waits longer for clear overtones.
 export const bTimeoutMs = (plan) => (plan === 'quick' ? 6000 : 3000);
 
-export const newKeyState = () => ({ waitAttack: true, pitch: [], bs: [], ms: 0, lost: false, heard: null, wrong: 0, wrongFrames: 0 });
+export const newKeyState = () => ({ waitAttack: true, pitch: [], bs: [], ps: [], ms: 0, lost: false, heard: null, wrong: 0, wrongFrames: 0 });
 
 // Wrong key struck. Returns the key heard, -1 if only the pitch gives it
 // away, or 0. Either key detection clearly hears a key two or more semitones

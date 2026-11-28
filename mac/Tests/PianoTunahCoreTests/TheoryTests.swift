@@ -156,6 +156,18 @@ private func expectClose(
         #expect(recommendedOverpull(cents) == c["percent"].double, "recommendedOverpull(\(cents))")
     }
 
+    let medians = try #require(f["partialMedians"].array)
+    #expect(medians.count == 4)
+    for c in medians {
+        let sets = try #require(c["sets"].array).map { set in
+            try #require(set.array).map { p in
+                Analyzer.PartialPoint(n: try #require(p[0].int), frequency: try #require(p[1].double))
+            }
+        }
+        let want = Dictionary(uniqueKeysWithValues: try #require(c["out"].object).map { (Int($0.key)!, $0.value.double!) })
+        #expect(partialMedians(sets, min: try #require(c["min"].int)) == want, "partialMedians min \(c["min"])")
+    }
+
     let stretches = try #require(f["octaveStretch"].array)
     #expect(stretches.count == 20)
     for c in stretches {

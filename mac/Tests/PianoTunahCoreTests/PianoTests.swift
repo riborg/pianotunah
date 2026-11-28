@@ -88,6 +88,7 @@ func decodingGivesWhatNormalizeGives(_ which: String) throws {
         "settings": ["refA4": "442", "root": 2.5, "pianoType": "spinet"],
         "keys": ["3": ["hz": "110.5", "n": 2, "mapped": 1], "x": ["hz": 1], "4": "nope"],
         "inharmonicity": ["2": 3e-4, "5": "junk"],
+        "partialHz": ["2": ["1": 110.1, "2": "x"], "5": ["2": "x"], "6": 3, "y": ["1": 1]],
         "partials": ["7": 3, "8": 1.5],
         "order": ["step": "4", "i": nil],
         "history": [["measured": 3], 7],
@@ -97,11 +98,13 @@ func decodingGivesWhatNormalizeGives(_ which: String) throws {
     #expect(piano.settings.pianoKind == "upright" && piano.settings.sizeCm == 100)
     #expect(piano.keys == [3: Piano.Measurement(hz: 110.5, n: 2, at: 0, mapped: true)])
     #expect(piano.inharmonicity == [2: 3e-4])
+    #expect(piano.partialHz == [2: [1: 110.1]])
     #expect(piano.partials == [7: 3])
     #expect(piano.order == TuningOrder.Position(step: 4, index: 0))
     #expect(piano.history.count == 1 && piano.history[0].measured == 3)
     // Unchanged, they are written back as they were.
     #expect(piano.json["name"] == 5 && piano.json["keys"]?["4"] == "nope")
+    #expect(piano.json["partialHz"]?["5"] == ["2": "x"])
 }
 
 // MARK: - Round trip
@@ -230,7 +233,7 @@ func decodingAndEncodingGivesTheInputBack(_ which: String) throws {
         "createdAt": "2025-01-02T03:04:05.006Z", "updatedAt": "2025-01-02T03:04:05.006Z",
         "passStartedAt": "2025-01-02T03:04:05.006Z",
         "settings": .object(settingsJSON(.defaults)),
-        "inharmonicity": [:], "partials": [:], "keys": [:],
+        "inharmonicity": [:], "partialHz": [:], "partials": [:], "keys": [:],
         "order": ["step": 0, "i": 0], "rev": 0, "history": [],
     ])
     #expect(Piano.newID().range(of: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",

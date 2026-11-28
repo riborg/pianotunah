@@ -29,6 +29,7 @@
       "unisons": "one"
     },
     "inharmonicity": {},
+    "partialHz": {},
     "partials": {},
     "keys": {
       "40": {"hz": 259.6159626102188, "n": 1, "bhz": 259.6159626102188, "bn": 1, "at": 1793404800000},
@@ -156,6 +157,7 @@
             "unisons": "one"
           },
           "inharmonicity": {},
+          "partialHz": {},
           "partials": {},
           "keys": {
             "20": {"hz": 81.38834314246617, "n": 1, "bhz": 81.38834314246617, "bn": 1, "at": 1793404800000},
@@ -216,6 +218,7 @@
             "unisons": "one"
           },
           "inharmonicity": {},
+          "partialHz": {},
           "partials": {},
           "keys": {
             "40": {"hz": 256.93066550884447, "n": 1, "bhz": 256.93066550884447, "bn": 1, "at": 1793404800000},
@@ -276,6 +279,7 @@
             "unisons": "one"
           },
           "inharmonicity": {},
+          "partialHz": {},
           "partials": {},
           "keys": {
             "40": {"hz": 262.32932495054916, "n": 1, "bhz": 262.32932495054916, "bn": 1, "at": 1793404800000},
@@ -329,6 +333,7 @@
             "unisons": "one"
           },
           "inharmonicity": {},
+          "partialHz": {},
           "partials": {},
           "keys": {
             "40": {"hz": 261.1199025818938, "n": 1, "bhz": 261.1199025818938, "bn": 1, "at": 1793404800000},
@@ -378,6 +383,7 @@
             "unisons": "one"
           },
           "inharmonicity": {},
+          "partialHz": {},
           "partials": {},
           "keys": {"49": {"hz": 441.1451805381418, "n": 1, "bhz": 434.9461689552743, "bn": 1, "at": 1793491200000}},
           "passStartedAt": "2026-10-01T00:00:00.000Z",

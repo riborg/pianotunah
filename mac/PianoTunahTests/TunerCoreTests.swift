@@ -110,3 +110,23 @@ private final class Recorded: @unchecked Sendable {
         }
     }
 }
+
+/// What the engine changes reaches the library, which saves it; the rest
+/// stays the library's.
+@Suite struct EngineChangesHandOver {
+    @Test func theMeasuredBAndItsPartialsReachTheLibrary() {
+        var engine = Piano(name: "Engine")
+        engine.inharmonicity = [48: 0.0004]
+        engine.partialHz = [48: [1: 440.1, 2: 880.5, 3: 1321.4]]
+        engine.partials = [48: 6]
+        var library = Piano(name: "Library")
+        library.partialHz = [40: [1: 261.7]]
+
+        EngineChanges(engine).apply(to: &library)
+
+        #expect(library.inharmonicity == engine.inharmonicity)
+        #expect(library.partialHz == engine.partialHz)
+        #expect(library.partials == engine.partials)
+        #expect(library.name == "Library")
+    }
+}

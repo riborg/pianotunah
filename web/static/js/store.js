@@ -42,6 +42,7 @@ export function newTuning(name = '') {
     updatedAt: now,
     settings: { ...DEFAULT_SETTINGS },
     inharmonicity: {}, // key -> measured B
+    partialHz: {}, // key -> { n: Hz }, the partials B was measured from
     partials: {}, // key -> chosen partial (if not the default)
     keys: {}, // key -> { hz, n, bhz, bn, at, mapped }; mapped = surveyed
     passStartedAt: now,
@@ -59,6 +60,7 @@ export function normalize(t) {
     ...t,
     settings: { ...DEFAULT_SETTINGS, ...migrateSettings(t.settings) },
     inharmonicity: t.inharmonicity || {},
+    partialHz: t.partialHz || {},
     partials: t.partials || {},
     keys: t.keys || {},
     history: t.history || [],

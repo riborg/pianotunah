@@ -6,7 +6,7 @@
 // and binds; theory.js, dsp.js, survey.js and order.js do the sums.
 
 import { KEY_COUNT, A4, PIANO_KINDS, computeTargets, bOutliers, recommendedOverpull, defaultPartial, partialFreq, centsBetween, noteName } from './theory.js';
-import { Analyzer, rmsDb, median, steady, STEADY_N, BeatMeter } from './dsp.js';
+import { Analyzer, rmsDb, median, steady, STEADY_N, BeatMeter, partialMedians } from './dsp.js';
 import * as survey from './survey.js';
 import * as order from './order.js';
 
@@ -112,6 +112,7 @@ export class Engine {
       wall: 0, // wall clock of the latest frame (ms since 1970)
       ref: false, // a reference tone is audible in the latest frame
       bReadings: [],
+      bPartials: [], // the partials of each fit in bReadings, saved with B
       attacks: 0, // attacks heard, see jumpConfirmed
       inAttack: false,
       jump: null, // { k, hz, attack } a reading far from the last one, waiting for a new attack
@@ -367,7 +368,7 @@ export class Engine {
   // Key and mode
 
   resetReadings() {
-    Object.assign(this, { readings: [], spec: [], beatHz: NaN, display: NaN, measHz: NaN, stable: false, partialDevs: [], strobe: [], strobeReadings: [[], []], bReadings: [], autoFrames: 0 });
+    Object.assign(this, { readings: [], spec: [], beatHz: NaN, display: NaN, measHz: NaN, stable: false, partialDevs: [], strobe: [], strobeReadings: [[], []], bReadings: [], bPartials: [], autoFrames: 0 });
     this.resetBeating();
   }
 
@@ -389,6 +390,7 @@ export class Engine {
     this.survey = m === 'survey' ? survey.newKeyState() : null;
     this.run = m === 'survey' ? this.newRun() : null;
     this.bReadings = [];
+    this.bPartials = [];
     if (m === 'survey') this.selectKey(this.nextPending(0), false);
     this.emit('mode', { mode: m });
   }
@@ -552,7 +554,10 @@ export class Engine {
     const f1 = T.freq[k] * 2 ** (raw / 1200);
     if (!ref && this.measureB?.k === k) {
       const r = A.inharmonicity(f1, T.B[k]);
-      if (r) this.bReadings.push(r.B);
+      if (r) {
+        this.bReadings.push(r.B);
+        this.bPartials.push(r.pts);
+      }
     }
     if (this.survey && !ref) this.collectSurvey(A, k, m.freq, f1, raw);
     if (this.measureB && this.now > this.measureB.until) this.finishMeasureB();
@@ -626,9 +631,14 @@ export class Engine {
     this.emit('saved', { k });
   }
 
-  storeB(k, B) {
+  // sets: the partials of each fit behind B, kept as partialHz.
+  storeB(k, B, sets = []) {
     this.log(`B ${noteName(k)} = ${B.toExponential(2)}`);
     this.tuning.inharmonicity[k] = Number(B.toPrecision(4));
+    // Partials from an earlier B would not belong to this one.
+    const hz = partialMedians(sets);
+    if (Object.keys(hz).length) (this.tuning.partialHz ||= {})[k] = hz;
+    else if (this.tuning.partialHz) delete this.tuning.partialHz[k];
     this.emit('dirty');
     this.recompute();
   }
@@ -638,6 +648,7 @@ export class Engine {
   // finishMeasureB if the note dies away first.
   startMeasureB(now) {
     this.bReadings = [];
+    this.bPartials = [];
     this.measureB = { k: this.key, until: now + 4000 };
     this.emit('measureB', { on: true });
     return this.measureB;
@@ -649,12 +660,13 @@ export class Engine {
     this.emit('measureB', { on: false });
     if (this.bReadings.length >= 3) {
       const B = median(this.bReadings);
-      this.storeB(k, B);
+      this.storeB(k, B, this.bPartials);
       this.emit('message', { id: this.bBad.has(k) ? 'bOutlier' : 'bMeasured', k, B });
     } else {
       this.emit('message', { id: 'bFailed' });
     }
     this.bReadings = [];
+    this.bPartials = [];
   }
 
   // -------------------------------------------------------------------------
@@ -712,7 +724,10 @@ export class Engine {
     sk.lost = false;
     if (this.needsB(k) && sk.bs.length < survey.B_READINGS) {
       const r = A.inharmonicity(f1, this.T.B[k]);
-      if (r) sk.bs.push(r.B);
+      if (r) {
+        sk.bs.push(r.B);
+        sk.ps.push(r.pts);
+      }
     }
     if (!survey.keyDone(sk, this.needsB(k), this.surveyPlan)) return this.emit('survey');
 
@@ -721,7 +736,7 @@ export class Engine {
     this.run.offsets.push(centsBetween(hz, partialFreq(this.T.freq[k], this.T.B[k], n)));
     // Before stays the first measurement in the pass, as in recordKey.
     this.tuning.keys[k] = { bhz: hz, bn: n, ...this.keyRec(k), hz, n, at: this.wall, mapped: true };
-    if (sk.bs.length >= 3) this.storeB(k, median(sk.bs));
+    if (sk.bs.length >= 3) this.storeB(k, median(sk.bs), sk.ps);
     else {
       this.emit('dirty');
       this.recompute();

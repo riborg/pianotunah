@@ -278,8 +278,22 @@ export class Analyzer {
     if (pts.length < 4) return null;
     const fit = fitB(pts);
     if (!fit || fit.B <= 0 || fit.B > 0.05) return null;
-    return { ...fit, partials: pts.length, maxN: pts[pts.length - 1][0] };
+    return { ...fit, partials: pts.length, maxN: pts[pts.length - 1][0], pts };
   }
+}
+
+// The median frequency of each partial found in at least `min` of the fits
+// (inharmonicity's pts, [n, Hz]), to seven significant digits: { n: Hz }.
+// Saved with B so the partial model can be checked against real strings.
+export function partialMedians(sets, min = 3) {
+  const by = new Map();
+  for (const pts of sets) for (const [n, hz] of pts) by.set(n, [...(by.get(n) || []), hz]);
+  const out = {};
+  for (const n of [...by.keys()].sort((a, b) => a - b)) {
+    const v = by.get(n);
+    if (v.length >= min) out[n] = Number(median(v).toPrecision(7));
+  }
+  return out;
 }
 
 function dftPhase(buf, start, M, omega, w) {
