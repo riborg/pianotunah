@@ -4,13 +4,13 @@
     <title>Piano Tunah</title>
     <link>https://github.com/riborg/pianotunah</link>
     <item>
-      <title>1.15.0</title>
-      <pubDate>Sat, 28 Nov 2026 09:16:37 +0000</pubDate>
-      <sparkle:version>353.99</sparkle:version>
-      <sparkle:shortVersionString>1.15.0</sparkle:shortVersionString>
+      <title>1.15.1-beta.1</title>
+      <pubDate>Sat, 28 Nov 2026 19:01:18 +0000</pubDate>
+      <sparkle:version>363.31</sparkle:version>
+      <sparkle:shortVersionString>1.15.1-beta.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/riborg/pianotunah/releases/tag/v1.15.0</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/riborg/pianotunah/releases/download/v1.15.0/PianoTunah.zip" length="3357487" type="application/octet-stream" sparkle:edSignature="9HBVwKTxqvX9JIatnjSPQF7tqUtQfCTBW+rZxTlDFQQmdbOwFa7GlAKUlgPOZEDZPW5VuHQluxZR4UgCi6f7Cg=="/>
+      <sparkle:releaseNotesLink>https://github.com/riborg/pianotunah/releases/tag/v1.15.1-beta.1</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/riborg/pianotunah/releases/download/v1.15.1-beta.1/PianoTunah.zip" length="3372900" type="application/octet-stream" sparkle:edSignature="gHDg4nJojPTrr8ejzZtFgOesFLBBK6nPS3mFKLSl/pQPRhU86sAgLWgw4Plt1LiW1CWhNaPR5iNtQ+hm8gDaDw=="/>
     </item>
   </channel>
 </rss>
