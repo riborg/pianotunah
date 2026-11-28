@@ -813,6 +813,16 @@
         }
       }
     },
+    "The overpull stops at 25 cents past the target, so keys that start lower settle below it; the next pass brings them up." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Överdraget går högst 25 cent förbi målet, så tangenter som börjar lägre sjunker under det; nästa omgång tar upp dem."
+          }
+        }
+      }
+    },
     "The piano was %@ cents from the target in the middle (≈ A4 = %@)." : {
       "localizations" : {
         "sv" : {

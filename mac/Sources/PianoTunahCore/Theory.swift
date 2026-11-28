@@ -372,6 +372,18 @@ public func recommendedOverpull(_ cents: Double) -> Double {
     cents <= -10 ? 25 : 0
 }
 
+/// The overpull never takes a key further than this past its target, like
+/// TuneLab's default safety limit and the 20–30 cents tuners keep to. A piano
+/// further down is raised in more than one pass.
+public let overpullMax = 25.0
+
+/// Cents to tune past the target for a key that started `before` cents off,
+/// at `percent` overpull, within ±``overpullMax``.
+public func overpullCents(_ before: Double, _ percent: Double) -> Double {
+    if !before.isFinite || percent == 0 { return 0 }
+    return Swift.max(-overpullMax, Swift.min(overpullMax, (-percent / 100) * before))
+}
+
 // MARK: - Settings
 
 /// A piano's settings (JS: the settings object, with DEFAULT_SETTINGS as

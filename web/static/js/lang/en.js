@@ -296,6 +296,7 @@ export default {
   'ref.adviceOff': 'The piano was {c} cents from the target in the middle (≈ A4 = {hz}). ',
   'ref.overpull': 'To reach the target: {p}% overpull. A key that starts at {c} cents is tuned to {o} (A4 ≈ {hz}) and settles towards the target as the tension evens out. Check again with a new pass after 2–4 weeks. To avoid raising the pitch, use the piano\'s current pitch instead.',
   'ref.overpullBig': 'More than 25 cents flat on an old piano, 50 on a newer one: raise in two passes, a quick one with overpull and then a fine one. Old strings can break; raise gradually.',
+  'ref.overpullCapped': 'The overpull stops at {max} cents past the target, so keys that start lower settle below it; the next pass brings them up.',
   'ref.useOverpull': 'Use {p}% overpull',
   'ref.adviceSharp': 'Tune down to the target, or use the piano\'s current pitch.',
   'ref.adviceSmall': 'Small deviations are tuned directly without overpull.',
@@ -412,7 +413,7 @@ export default {
 <h3>Measuring</h3>
 <p>In the bass, partial 6, 4 or 2 is measured: the fundamental is weak and laptop microphones pick up little below 100 Hz. An external USB microphone 20–40 cm above the strings helps; choose it under App.</p>
 <p><strong>Auto and Lock:</strong> Auto finds the key from the sound. Keys measured in this pass are also recognised where they sound, even far from the target. An unmeasured key halfway between two notes: click it on the keyboard to lock it.</p>
-<p><strong>Overpull:</strong> when raising the pitch, strings already tuned go flat as the load increases. With 25%, a note that was at −20 cents is tuned to +5. At A4 = … Hz the app suggests an overpull once the middle of the piano is measured.</p>
+<p><strong>Overpull:</strong> when raising the pitch, strings already tuned go flat as the load increases. With 25%, a note that was at −20 cents is tuned to +5. The overpull stops at 25 cents past the target; a piano further down is raised in more than one pass. At A4 = … Hz the app suggests an overpull once the middle of the piano is measured.</p>
 <p><strong>Strobe:</strong> one ring per partial behind the needle, numbered at the right end: innermost the measured one, then the two octaves above it. Still = in tune, turning clockwise = too high. If the inner ring stands still but the others turn, the string's inharmonicity differs from the model; measure its inharmonicity under <em>Partials vs target</em>.</p>
 <p><strong>Sine tone:</strong> choose <em>Sine tone</em> in the menu next to ▶ and play it with ▶, T or space; ▶ turns into ■ and stops it. It sounds at the partial the tuner measures, so from B♭3 down it lies an octave or more above the key (from B♭1 down, the partial 6 is two octaves and a fifth up); ▶ shows the note it plays. Tune until the beats disappear. <em>Also play when a key is clicked</em>, in the same menu, plays the tone when a key on the keyboard is clicked.</p>
 <p><strong>Temperament:</strong> how the fifths are distributed within the octave. Equal temperament is the standard for pianos; the historical ones under Tuning are for early music.</p>

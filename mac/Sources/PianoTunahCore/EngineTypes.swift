@@ -203,6 +203,8 @@ extension Engine {
         public var o: Double?
         public var ohz: Double?
         public var big: Bool?
+        /// The overpulled shift o is held at ``overpullMax``.
+        public var capped: Bool?
     }
 
     /// Where the piano is, for the order's first two steps (JS:

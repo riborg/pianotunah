@@ -99,6 +99,7 @@ private func refAdviceJSON(_ a: Engine.RefAdvice) -> JSON {
         if let x = o.o { f["o"] = num(x) }
         if let x = o.ohz { f["ohz"] = num(x) }
         if let x = o.big { f["big"] = .bool(x) }
+        if let x = o.capped { f["capped"] = .bool(x) }
         return .object(f)
     }
 }

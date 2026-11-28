@@ -160,6 +160,15 @@
     {"cents": 15, "percent": 0},
     {"cents": "NaN", "percent": 0}
   ],
+  "overpullCents": [
+    {"before": -20, "percent": 25, "cents": 5},
+    {"before": -100, "percent": 25, "cents": 25},
+    {"before": -200, "percent": 25, "cents": 25},
+    {"before": 120, "percent": 25, "cents": -25},
+    {"before": -200, "percent": 0, "cents": 0},
+    {"before": "NaN", "percent": 25, "cents": 0},
+    {"before": -60, "percent": 50, "cents": 25}
+  ],
   "octaveStretch": [
     {"Blow": 0.0003, "Bup": 0.0008, "type": "2:1", "cents": 0.7784715209468067},
     {"Blow": 0.0003, "Bup": 0.0008, "type": "4:2", "cents": 1.8120402611923774},

@@ -4,7 +4,7 @@
 
 import {
   KEY_COUNT, TEMPERAMENTS, PIANO_KINDS, STRETCH_PRESETS, OCTAVE_TYPES, sizeClass,
-  partialFreq, centsBetween, noteName, pcName, pitchClass, isBlack,
+  partialFreq, centsBetween, noteName, pcName, pitchClass, isBlack, OVERPULL_MAX,
 } from './theory.js';
 import { listTunings, getTuning, saveTuning, deleteTuning, newTuning, normalize, duplicateTuning } from './store.js';
 import { num, short, fmtC, fmtHz, fmtB, parseNum } from './format.js';
@@ -376,6 +376,7 @@ function renderRef() {
   if (p) {
     text += tr('ref.overpull', { p, c: fmtC(m, 0), o: fmtC(a.o, 0), hz: fmtHz(a.ohz, 1) });
     if (a.big) text += ' ' + tr('ref.overpullBig');
+    if (a.capped) text += ' ' + tr('ref.overpullCapped', { max: OVERPULL_MAX });
     $('btn-overpull').textContent = tr('ref.useOverpull', { p });
     $('btn-overpull').dataset.p = p;
     $('btn-overpull').hidden = Number(S().overpull) === p;

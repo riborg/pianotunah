@@ -5,7 +5,7 @@
 // what the page must show goes out as events (see Engine.emit). app.js draws
 // and binds; theory.js, dsp.js, survey.js and order.js do the sums.
 
-import { KEY_COUNT, A4, PIANO_KINDS, computeTargets, bOutliers, recommendedOverpull, defaultPartial, partialFreq, centsBetween, noteName } from './theory.js';
+import { KEY_COUNT, A4, PIANO_KINDS, computeTargets, bOutliers, recommendedOverpull, overpullCents, OVERPULL_MAX, defaultPartial, partialFreq, centsBetween, noteName } from './theory.js';
 import { Analyzer, rmsDb, median, steady, STEADY_N, BeatMeter } from './dsp.js';
 import * as survey from './survey.js';
 import * as order from './order.js';
@@ -190,11 +190,10 @@ export class Engine {
     return Float64Array.from({ length: KEY_COUNT + 1 }, (_, k) => this.curDev(k));
   }
 
-  // Overpull: tune past the target by a share of how far off the key started.
+  // Overpull: tune past the target by a share of how far off the key started,
+  // at most OVERPULL_MAX cents.
   goal(k) {
-    const b = this.beforeDev(k);
-    const p = Number(this.settings.overpull) || 0;
-    return Number.isFinite(b) && p ? (-p / 100) * b : 0;
+    return overpullCents(this.beforeDev(k), Number(this.settings.overpull) || 0);
   }
 
   statusDev(k) {
@@ -249,7 +248,8 @@ export class Engine {
   // The advice under the reference: none (too few keys measured), near (within
   // 3 cents) or off, with the median m, the reference that would fit (hz),
   // and the overpull p to use when raising (with the overpulled shift o and
-  // its reference ohz; big below −25 cents).
+  // its reference ohz; big below −25 cents; capped when o is held at
+  // OVERPULL_MAX).
   refAdvice() {
     const m = this.midShift();
     if (!Number.isFinite(m)) return { kind: 'none' };
@@ -258,9 +258,10 @@ export class Engine {
     const p = recommendedOverpull(m);
     const a = { kind: 'off', m, hz: ref * 2 ** (m / 1200), p };
     if (p) {
-      a.o = (-p / 100) * m;
+      a.o = overpullCents(m, p);
       a.ohz = ref * 2 ** (a.o / 1200);
       a.big = m < -BIG_RAISE;
+      a.capped = Math.abs((p / 100) * m) > OVERPULL_MAX;
     }
     return a;
   }
