@@ -224,6 +224,7 @@ export default {
   'msg.fitNeedsInput': 'Spela A4 (eller kartlägg några tangenter i mitten) så kan appen mäta pianots tonhöjd.',
   'msg.fitDone': 'Referensen satt till {hz} efter pianots nuvarande tonhöjd.',
   'msg.newPass': 'Ny omgång påbörjad. Inharmonicitet och inställningar är kvar.',
+  'msg.newPassRaised': 'Ny omgång påbörjad. Pianot drogs upp mer än 25 cent, och det ändrar strängarnas inharmonicitet: kartlägg igen före finstämningen.',
   'msg.imported': 'Importerade "{name}".',
   'msg.importFailed': 'Kunde inte importera filen: {err}',
   'msg.importNoSettings': 'saknar inställningar',

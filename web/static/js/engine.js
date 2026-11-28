@@ -10,6 +10,10 @@ import { Analyzer, rmsDb, median, steady, STEADY_N, BeatMeter } from './dsp.js';
 import * as survey from './survey.js';
 import * as order from './order.js';
 
+// A pitch raise beyond this many cents is done in two passes, and the
+// strings' inharmonicity changes as they are pulled up.
+const BIG_RAISE = 25;
+
 export const FRAME_MS = 90; // analysis interval
 export const SPEC_COLS = 100; // spectrogram history, ≈ 9 s
 export const SPEC_BINS = 48;
@@ -256,7 +260,7 @@ export class Engine {
     if (p) {
       a.o = overpullCents(m, p);
       a.ohz = ref * 2 ** (a.o / 1200);
-      a.big = m < -25;
+      a.big = m < -BIG_RAISE;
       a.capped = Math.abs((p / 100) * m) > OVERPULL_MAX;
     }
     return a;
@@ -341,8 +345,11 @@ export class Engine {
   }
 
   // End the pass: save a summary to the history and clear the measurements.
-  // Inharmonicity and settings are kept. wall: ms since 1970.
+  // Inharmonicity and settings are kept. wall: ms since 1970. Returns
+  // { raised }: the middle had been more than BIG_RAISE cents flat, so the
+  // pass raised the pitch and the strings' inharmonicity has changed with it.
   newPass(wall) {
+    const m = this.midShift();
     const t = this.tuning;
     const ks = Array.from({ length: this.top() }, (_, i) => i + 1);
     const after = ks.map((k) => this.statusDev(k)).filter(Number.isFinite);
@@ -362,6 +369,7 @@ export class Engine {
     this.rebuildOrder();
     this.resetReadings();
     this.recompute();
+    return { raised: Number.isFinite(m) && m < -BIG_RAISE };
   }
 
   // -------------------------------------------------------------------------

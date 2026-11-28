@@ -617,6 +617,16 @@
         }
       }
     },
+    "New pass started. The piano was raised by more than 25 cents, and pulling the strings up changes their inharmonicity: survey again before the fine tuning." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny omgång påbörjad. Pianot drogs upp mer än 25 cent, och det ändrar strängarnas inharmonicitet: kartlägg igen före finstämningen."
+          }
+        }
+      }
+    },
     "Next" : {
       "localizations" : {
         "sv" : {

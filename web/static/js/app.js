@@ -1192,9 +1192,19 @@ function fitRefToPiano() {
 
 // End the pass (engine.newPass).
 function newPass() {
-  engine.newPass(Date.now());
+  const { raised } = engine.newPass(Date.now());
   markDirty();
-  message(tr('msg.newPass'), 'ok');
+  if (!raised) return message(tr('msg.newPass'), 'ok');
+  // TuneLab measures inharmonicity again after a large raise; so should we.
+  message(tr('msg.newPassRaised'), 'warn', 0, 'resurvey', {
+    label: tr('curve.hintSurvey'),
+    run: () => {
+      clearMessage('resurvey');
+      setSurveyPlan('quick');
+      setMode('survey');
+      if (!mic.running) startMic();
+    },
+  });
 }
 
 function exportTuning() {

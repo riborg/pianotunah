@@ -159,8 +159,9 @@ enum TunerMessage: Sendable {
     case fitNeedsInput
     /// The reference was set to `refA4` from the piano's current pitch.
     case fitDone(refA4: Double)
-    /// A new pass started.
-    case newPass
+    /// A new pass started; raised: it followed a raise of more than 25
+    /// cents, so the inharmonicity should be surveyed again.
+    case newPass(raised: Bool)
 }
 
 /// The engine and what goes with it, confined to the analysis queue.
@@ -680,8 +681,7 @@ final class TunerModel {
     func newPass() {
         let wall = Date().timeIntervalSince1970 * 1000
         send(dirty: true) { engine in
-            engine.newPass(wall: wall)
-            return .newPass
+            .newPass(raised: engine.newPass(wall: wall))
         }
     }
 
@@ -690,11 +690,11 @@ final class TunerModel {
     func startFinePass() {
         let wall = Date().timeIntervalSince1970 * 1000
         send(dirty: true) { engine in
-            engine.newPass(wall: wall)
+            let raised = engine.newPass(wall: wall)
             engine.piano.settings.overpull = 0
             engine.recompute()
             engine.goOrder(TuningOrder.Position(step: engine.orderStepIndex(.strip), index: 0))
-            return .newPass
+            return .newPass(raised: raised)
         }
     }
 
@@ -755,8 +755,11 @@ final class TunerModel {
         case .fitDone(let refA4):
             let hz = fmtHz(refA4, 1, decimal: decimal)
             post(Notice(text: String(localized: "Reference set to \(hz) from the piano’s current pitch.", table: "Panels"), kind: .ok))
-        case .newPass:
+        case .newPass(raised: false):
             post(Notice(text: String(localized: "New pass started. Inharmonicity and settings are kept.", table: "Panels"), kind: .ok))
+        case .newPass(raised: true):
+            // TuneLab measures inharmonicity again after a large raise; so should we.
+            post(Notice(text: String(localized: "New pass started. The piano was raised by more than 25 cents, and pulling the strings up changes their inharmonicity: survey again before the fine tuning.", table: "Panels"), kind: .warn, sticky: true))
         }
     }
 
