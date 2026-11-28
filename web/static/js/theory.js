@@ -237,6 +237,18 @@ export function recommendedOverpull(cents) {
   return cents <= -10 ? 25 : 0;
 }
 
+// The overpull never takes a key further than this past its target, like
+// TuneLab's default safety limit and the 20–30 cents tuners keep to. A piano
+// further down is raised in more than one pass.
+export const OVERPULL_MAX = 25;
+
+// Cents to tune past the target for a key that started `before` cents off, at
+// `percent` overpull, within ±OVERPULL_MAX.
+export function overpullCents(before, percent) {
+  if (!Number.isFinite(before) || !percent) return 0;
+  return Math.max(-OVERPULL_MAX, Math.min(OVERPULL_MAX, (-percent / 100) * before));
+}
+
 export const DEFAULT_SETTINGS = {
   refA4: 440,
   temperament: 'et',

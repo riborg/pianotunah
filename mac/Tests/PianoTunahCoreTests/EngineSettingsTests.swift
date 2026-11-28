@@ -88,7 +88,12 @@ private func playA4(_ e: Engine, frames: Int) throws -> [Engine.Event] {
         Issue.record("not off")
         return
     }
-    #expect(a.p == 25 && a.o == 3.5 && a.big == false)
+    #expect(a.p == 25 && a.o == 3.5 && a.big == false && a.capped == false)
+    guard case .off(let far) = Engine.refAdvice(midShift: -200, refA4: 440) else {
+        Issue.record("200 cents flat should be off")
+        return
+    }
+    #expect(far.o == overpullMax && far.capped == true)
     #expect(e.refAdvice == Engine.refAdvice(midShift: e.midShift, refA4: e.settings.refA4))
 }
 

@@ -22,7 +22,7 @@ In the bass, partial 6, 4 or 2 is measured: the fundamental is weak and laptop m
 
 **Auto and Lock:** Auto finds the key from the sound. Keys measured in this pass are also recognised where they sound, even far from the target. An unmeasured key halfway between two notes: click it on the keyboard to lock it.
 
-**Overpull:** when raising the pitch, strings already tuned go flat as the load increases. With 25%, a note that was at −20 cents is tuned to +5. At A4 = … Hz the app suggests an overpull once the middle of the piano is measured.
+**Overpull:** when raising the pitch, strings already tuned go flat as the load increases. With 25%, a note that was at −20 cents is tuned to +5. The overpull stops at 25 cents past the target; a piano further down is raised in more than one pass. At A4 = … Hz the app suggests an overpull once the middle of the piano is measured.
 
 **Strobe:** one ring per partial behind the needle, numbered at the right end: innermost the measured one, then the two octaves above it. Still = in tune, turning clockwise = too high. If the inner ring stands still but the others turn, the string's inharmonicity differs from the model; measure its inharmonicity under *Partials vs target*.
 
