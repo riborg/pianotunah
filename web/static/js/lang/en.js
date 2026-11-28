@@ -224,6 +224,7 @@ export default {
   'msg.fitNeedsInput': 'Play A4 (or survey a few keys in the middle) so the app can measure the piano\'s pitch.',
   'msg.fitDone': 'Reference set to {hz} from the piano\'s current pitch.',
   'msg.newPass': 'New pass started. Inharmonicity and settings are kept.',
+  'msg.newPassRaised': 'New pass started. The piano was raised by more than 25 cents, and pulling the strings up changes their inharmonicity: survey again before the fine tuning.',
   'msg.imported': 'Imported "{name}".',
   'msg.importFailed': 'Could not import the file: {err}',
   'msg.importNoSettings': 'no settings',

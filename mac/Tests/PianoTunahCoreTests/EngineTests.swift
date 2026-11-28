@@ -274,7 +274,7 @@ private struct Replay {
             let r = e.startMeasureB(now: try double(0))
             ret(.object(["k": num(r.key), "until": num(r.until)]))
         case "finishMeasureB": e.finishMeasureB()
-        case "newPass": e.newPass(wall: try double(0))
+        case "newPass": ret(.object(["raised": .bool(e.newPass(wall: try double(0)))]))
         case "frame":
             let buf = try window(try #require(step["take"].string), try #require(step["end"].int))
             #expect(buf.count >= Engine.bufferSize)

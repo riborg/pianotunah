@@ -199,7 +199,7 @@ test('pass stats, keys to recheck and the new-pass summary', () => {
   const { e, events } = setup(piano({}, { keys, order: { step: 5, i: 2 }, history: Array.from({ length: 30 }, (_, i) => ({ startedAt: String(i) })) }));
   assert.deepEqual(e.passStats(), { measured: 3, ok: 1 });
   assert.deepEqual(e.recheckKeys(), [41, 42]);
-  e.newPass(WALL);
+  assert.deepEqual(e.newPass(WALL), { raised: false }, 'the middle was 8 cents flat');
   const h = e.tuning.history;
   assert.equal(h.length, 30, 'the history keeps 30 passes');
   assert.equal(h[0].startedAt, '1');
@@ -219,6 +219,17 @@ test('pass stats, keys to recheck and the new-pass summary', () => {
   e.newPass(WALL + 1000);
   assert.equal(e.tuning.history.length, 30);
   assert.equal(e.tuning.history[29].endedAt, new Date(WALL).toISOString());
+});
+
+test('a pass that raised the middle more than 25 cents asks for a new survey', () => {
+  const flat = (c) => Object.fromEntries([40, 41, 42].map((k) => [k, { hz: hzAt(k, 0), n: 1, bhz: hzAt(k, c), bn: 1 }]));
+  let { e } = setup(piano({}, { keys: flat(-30) }));
+  assert.deepEqual(e.newPass(WALL), { raised: true });
+  assert.deepEqual(e.newPass(WALL + 1000), { raised: false }, 'nothing measured');
+  ({ e } = setup(piano({}, { keys: flat(-25) })));
+  assert.deepEqual(e.newPass(WALL), { raised: false }, '25 cents is not more than 25');
+  ({ e } = setup(piano({}, { keys: flat(30) })));
+  assert.deepEqual(e.newPass(WALL), { raised: false }, 'sharp: lowered, not raised');
 });
 
 test('settings through the engine: strings and partial', () => {

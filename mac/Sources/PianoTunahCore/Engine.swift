@@ -287,7 +287,7 @@ public final class Engine {
             let o = (-p / 100) * m
             a.o = o
             a.ohz = ref * pow(2, o / 1200)
-            a.big = m < -25
+            a.big = m < -bigRaise
         }
         return .off(a)
     }
@@ -369,7 +369,13 @@ public final class Engine {
 
     /// End the pass: save a summary to the history and clear the
     /// measurements. Inharmonicity and settings are kept. wall: ms since 1970.
-    public func newPass(wall: Double) {
+    ///
+    /// Returns whether the middle had been more than ``bigRaise`` cents
+    /// flat: the pass raised the pitch, and the strings' inharmonicity has
+    /// changed with it (JS: newPass's raised).
+    @discardableResult
+    public func newPass(wall: Double) -> Bool {
+        let m = midShift
         let ks = Array(1...top)
         let after = ks.map(statusDev).filter(\.isFinite)
         let before = ks.map(beforeDev).filter(\.isFinite)
@@ -391,7 +397,12 @@ public final class Engine {
         rebuildOrder()
         resetReadings()
         recompute()
+        return m.isFinite && m < -Self.bigRaise
     }
+
+    /// A pitch raise beyond this many cents is done in two passes, and the
+    /// strings' inharmonicity changes as they are pulled up.
+    public static let bigRaise = 25.0
 
     // MARK: - Key and mode
 
