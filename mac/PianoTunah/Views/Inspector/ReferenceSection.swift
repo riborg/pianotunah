@@ -156,6 +156,9 @@ private struct RefAdviceView: View {
                     if a.big == true {
                         InspectorNote(Text("More than 25 cents flat on an old piano, 50 on a newer one: raise in two passes, a quick one with overpull and then a fine one. Old strings can break; raise gradually.", tableName: "Inspector"))
                     }
+                    if a.capped == true {
+                        InspectorNote(Text("The overpull stops at 25 cents past the target, so keys that start lower settle below it; the next pass brings them up.", tableName: "Inspector"))
+                    }
                     if overpull != a.p {
                         Button {
                             tuner.setSettings(id) { $0.overpull = a.p }

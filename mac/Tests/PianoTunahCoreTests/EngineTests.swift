@@ -99,6 +99,7 @@ private func refAdviceJSON(_ a: Engine.RefAdvice) -> JSON {
         if let x = o.o { f["o"] = num(x) }
         if let x = o.ohz { f["ohz"] = num(x) }
         if let x = o.big { f["big"] = .bool(x) }
+        if let x = o.capped { f["capped"] = .bool(x) }
         return .object(f)
     }
 }
@@ -274,7 +275,7 @@ private struct Replay {
             let r = e.startMeasureB(now: try double(0))
             ret(.object(["k": num(r.key), "until": num(r.until)]))
         case "finishMeasureB": e.finishMeasureB()
-        case "newPass": e.newPass(wall: try double(0))
+        case "newPass": ret(.object(["raised": .bool(e.newPass(wall: try double(0)))]))
         case "frame":
             let buf = try window(try #require(step["take"].string), try #require(step["end"].int))
             #expect(buf.count >= Engine.bufferSize)

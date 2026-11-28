@@ -168,6 +168,14 @@ private func expectClose(
         #expect(partialMedians(sets, min: try #require(c["min"].int)) == want, "partialMedians min \(c["min"])")
     }
 
+    let capped = try #require(f["overpullCents"].array)
+    #expect(capped.count == 7)
+    for c in capped {
+        let before = try #require(c["before"].double)
+        let percent = try #require(c["percent"].double)
+        #expect(overpullCents(before, percent) == c["cents"].double, "overpullCents(\(before), \(percent))")
+    }
+
     let stretches = try #require(f["octaveStretch"].array)
     #expect(stretches.count == 20)
     for c in stretches {

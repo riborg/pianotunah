@@ -224,6 +224,7 @@ export default {
   'msg.fitNeedsInput': 'Spela A4 (eller kartlägg några tangenter i mitten) så kan appen mäta pianots tonhöjd.',
   'msg.fitDone': 'Referensen satt till {hz} efter pianots nuvarande tonhöjd.',
   'msg.newPass': 'Ny omgång påbörjad. Inharmonicitet och inställningar är kvar.',
+  'msg.newPassRaised': 'Ny omgång påbörjad. Pianot drogs upp mer än 25 cent, och det ändrar strängarnas inharmonicitet: kartlägg igen före finstämningen.',
   'msg.imported': 'Importerade "{name}".',
   'msg.importFailed': 'Kunde inte importera filen: {err}',
   'msg.importNoSettings': 'saknar inställningar',
@@ -295,6 +296,7 @@ export default {
   'ref.adviceOff': 'Pianot låg {c} cent från målet i mitten (≈ A4 = {hz}). ',
   'ref.overpull': 'För att nå målet: {p} % överdrag. En tangent som börjar på {c} cent stäms till {o} (A4 ≈ {hz}) och sjunker mot målet när spänningen jämnas ut. Kontrollera med en ny omgång efter 2–4 veckor. Vill du inte dra upp: använd pianots nuvarande tonhöjd.',
   'ref.overpullBig': 'Mer än 25 cent lågt på ett gammalt piano, 50 på ett nyare: dra upp i två omgångar, en snabb med överdrag och sedan en fin. Gamla strängar kan brista; dra upp gradvis.',
+  'ref.overpullCapped': 'Överdraget går högst {max} cent förbi målet, så tangenter som börjar lägre sjunker under det; nästa omgång tar upp dem.',
   'ref.useOverpull': 'Använd {p} % överdrag',
   'ref.adviceSharp': 'Stäm ner till målet, eller använd pianots nuvarande tonhöjd.',
   'ref.adviceSmall': 'Små avvikelser stäms direkt utan överdrag.',
@@ -411,7 +413,7 @@ export default {
 <h3>Mätningen</h3>
 <p>I basen mäts delton 6, 4 eller 2: grundtonen är svag och laptopmikrofoner hör dåligt under 100 Hz. En extern USB-mikrofon 20–40 cm ovanför strängarna hjälper; välj den under App.</p>
 <p><strong>Auto och Lås:</strong> Auto hittar tangenten ur ljudet. Tangenter som mätts i omgången känns igen där de låter, även långt från målet. En omätt tangent mitt emellan två toner: klicka på den på klaviaturen så låses den.</p>
-<p><strong>Överdrag:</strong> vid uppdragning sjunker redan stämda strängar när belastningen ökar. Med 25 % stäms en ton som låg −20 cent till +5. Vid A4 = … Hz föreslår appen ett överdrag när mitten av pianot är mätt.</p>
+<p><strong>Överdrag:</strong> vid uppdragning sjunker redan stämda strängar när belastningen ökar. Med 25 % stäms en ton som låg −20 cent till +5. Överdraget går högst 25 cent förbi målet; ett piano som ligger lägre dras upp i mer än en omgång. Vid A4 = … Hz föreslår appen ett överdrag när mitten av pianot är mätt.</p>
 <p><strong>Strobe:</strong> en ring per deltons bakom visaren, numrerad i högra änden: innerst den uppmätta, sedan de två oktaverna ovanför. Stilla = rent, snurrar medurs = för högt. Står den inre ringen still men de andra snurrar, avviker strängens inharmonicitet från modellen; mät dess inharmonicitet under <em>Deltoner mot mål</em>.</p>
 <p><strong>Sinuston:</strong> välj <em>Sinuston</em> i menyn bredvid ▶ och spela den med ▶, T eller mellanslag; ▶ blir ■ och stoppar den. Den ljuder på den delton stämmaren mäter, så från B♭3 och nedåt ligger den en oktav eller mer över tangenten (från B♭1 och nedåt är deltonen 6 två oktaver och en kvint upp); ▶ visar vilken ton den spelar. Stäm tills svävningarna försvinner. <em>Spela också när en tangent klickas</em>, i samma meny, spelar tonen när en tangent på klaviaturen klickas.</p>
 <p><strong>Temperatur:</strong> hur kvinterna fördelas inom oktaven. Liksvävande är standard för piano; de historiska under Stämning är för tidig musik.</p>

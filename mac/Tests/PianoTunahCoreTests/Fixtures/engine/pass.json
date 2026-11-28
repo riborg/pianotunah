@@ -181,6 +181,7 @@
     {
       "do": "newPass",
       "args": [1793491200000],
+      "ret": {"raised": false},
       "events": [{"type": "targets"}],
       "state": {
         "rec": null,
@@ -209,7 +210,7 @@
         "passStartedAt": "2026-11-01T00:00:00.000Z"
       }
     },
-    {"do": "newPass", "args": [1793491201000], "events": [{"type": "targets"}], "state": {"passStartedAt": "2026-11-01T00:00:01.000Z"}}
+    {"do": "newPass", "args": [1793491201000], "ret": {"raised": false}, "events": [{"type": "targets"}], "state": {"passStartedAt": "2026-11-01T00:00:01.000Z"}}
   ],
   "tuning": {
     "settings": {
