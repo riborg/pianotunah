@@ -142,6 +142,12 @@ private func targets(_ j: JSON) throws -> Targets {
             #expect(cents(g.f0, wf) <= centsTolerance, "\(what) f0 cents")
             #expect(g.partials == (try int(want["partials"])), "\(what) partials")
             #expect(g.maxN == (try int(want["maxN"])), "\(what) maxN")
+            let pts = try #require(want["pts"].array)
+            #expect(g.points.count == pts.count, "\(what) points")
+            for (p, w) in zip(g.points, pts) {
+                #expect(p.n == (try int(w[0])), "\(what) partial number")
+                #expect(cents(p.frequency, try num(w[1])) <= centsTolerance, "\(what) partial \(p.n)")
+            }
             calls += 1
         }
 

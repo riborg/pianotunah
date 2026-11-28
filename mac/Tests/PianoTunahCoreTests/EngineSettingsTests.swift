@@ -98,7 +98,7 @@ private func playA4(_ e: Engine, frames: Int) throws -> [Engine.Event] {
 }
 
 /// The library saves what the engine hands back (the app's EngineChanges:
-/// settings, keys, B, partials, order, history). A settings change made
+/// settings, keys, B, partialHz, partials, order, history). A settings change made
 /// through the engine is in that, also after frames that save readings;
 /// one made beside the engine would be lost to it.
 @Test func aSettingsChangeSurvivesTheEnginesNextSave() throws {
@@ -128,4 +128,15 @@ private func playA4(_ e: Engine, frames: Int) throws -> [Engine.Event] {
 
     // The readings were judged against the new reference.
     #expect(abs(e.targets.frequency[a4] - 441.5) < 1e-9)
+}
+
+@Test func storeBKeepsThePartialsOfThatBOnly() {
+    let e = Engine(piano: freshPiano())
+    let fit = (1...4).map { Analyzer.PartialPoint(n: $0, frequency: 220 * Double($0)) }
+    e.storeB(37, 0.0004, [fit, fit, fit])
+    #expect(e.piano.partialHz[37] == [1: 220, 2: 440, 3: 660, 4: 880])
+    // A new B whose partials were not found three times drops the old ones (JS: storeB).
+    e.storeB(37, 0.0005, [fit])
+    #expect(e.piano.partialHz[37] == nil)
+    #expect(e.piano.inharmonicity[37] == 0.0005)
 }

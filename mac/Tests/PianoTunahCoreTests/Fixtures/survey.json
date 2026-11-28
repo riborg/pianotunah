@@ -17,7 +17,7 @@
     }
   ],
   "bTimeoutMs": {"quick": 6000, "full": 3000},
-  "newKeyState": {"waitAttack": true, "pitch": [], "bs": [], "ms": 0, "lost": false, "heard": null, "wrong": 0, "wrongFrames": 0},
+  "newKeyState": {"waitAttack": true, "pitch": [], "bs": [], "ps": [], "ms": 0, "lost": false, "heard": null, "wrong": 0, "wrongFrames": 0},
   "runs": [
     {
       "name": "quick, earlier surveys do not count",

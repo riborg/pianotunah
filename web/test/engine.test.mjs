@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Engine, FRAME_MS, SPEC_COLS, clampRef, clampSize, clampStrings, clampPartial, stepRange } from '../static/js/engine.js';
-import { DEFAULT_SETTINGS, computeTargets, partialFreq, centsBetween, defaultPartial } from '../static/js/theory.js';
+import { DEFAULT_SETTINGS, computeTargets, partialFreq, partialFactor, centsBetween, defaultPartial } from '../static/js/theory.js';
 
 const SR = 48000;
 const N = 32768; // what the microphone's ring buffer gives each frame
@@ -446,6 +446,15 @@ test('measure B: readings for 4 s, then stored with a message', () => {
   assert.equal(e.tuning.inharmonicity[37], Number(msg.B.toPrecision(4)));
   assert.ok(ev.some((x) => x.type === 'targets'));
   near(e.T.B[37], e.tuning.inharmonicity[37], 1e-12, 'the targets use it');
+  // The partials B came from are kept, and they follow the tone's model.
+  const hz = e.tuning.partialHz[37];
+  assert.ok(Object.keys(hz).length >= 4, 'at least four partials');
+  for (const n of Object.keys(hz).map(Number).filter((n) => n > 1)) {
+    near(centsBetween(hz[n], hz[1] * n * partialFactor(T.B[37], n)), 0, 0.5, `partial ${n} against the model`);
+  }
+  // A B without partials found three times drops the old ones.
+  e.storeB(37, 0.0005, [[[1, 220]]]);
+  assert.equal(e.tuning.partialHz[37], undefined);
 });
 
 test('measure B: too few readings fail', () => {
@@ -517,6 +526,7 @@ test('survey of all A: asks for each A, skips, notices a wrong key, ends on A4',
   assert.deepEqual({ ...done, b: 0 }, { type: 'message', id: 'surveyDone', quick: true, b: 0, n: 8, skipped: [13], outliers: [...e.bBad] });
   assert.ok(done.b >= 5, `B measured on ${done.b} keys`);
   assert.equal(done.b, Object.keys(e.tuning.inharmonicity).length);
+  assert.deepEqual(Object.keys(e.tuning.partialHz), Object.keys(e.tuning.inharmonicity), 'partials kept with every B');
   assert.deepEqual(events.filter((x) => x.type === 'flash').map((x) => x.k), [1, 25, 37, 49, 61, 73, 85]);
 });
 

@@ -29,6 +29,7 @@
       "unisons": "one"
     },
     "inharmonicity": {},
+    "partialHz": {},
     "partials": {},
     "keys": {"49": {"hz": 426.24124173469335, "n": 1, "bhz": 426.24124173469335, "bn": 1, "at": 1793404800000}},
     "passStartedAt": "2026-10-01T00:00:00.000Z",

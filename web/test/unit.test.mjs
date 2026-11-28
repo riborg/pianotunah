@@ -5,7 +5,7 @@ import {
   computeTargets, temperamentOffsets, partialFreq, centsBetween, noteName,
   migrateSettings, recommendedOverpull, octaveStretch, bOutliers, intervalBeat, DEFAULT_SETTINGS,
 } from '../static/js/theory.js';
-import { Analyzer, steady, BeatMeter } from '../static/js/dsp.js';
+import { Analyzer, steady, BeatMeter, partialMedians } from '../static/js/dsp.js';
 import { wavBlob, inputIsStale, defaultGroup, RestartBudget } from '../static/js/mic.js';
 import { Saver } from '../static/js/saver.js';
 import { TonePlayer } from '../static/js/tone.js';
@@ -615,4 +615,16 @@ test('sine: a sound that stays paused stops the sine and says so', (t) => {
   p.stopSine();
   t.mock.timers.tick(TonePlayer.lostAfterMs + 1);
   assert.equal(lost, 1);
+});
+
+test('partialMedians: the median of each partial found in at least three fits', () => {
+  const sets = [
+    [[1, 100], [2, 200.2], [3, 300.9]],
+    [[1, 100.1], [2, 200.4]],
+    [[1, 99.9], [2, 200.3], [3, 301.1], [4, 402.123456789]],
+  ];
+  assert.deepEqual(partialMedians(sets), { 1: 100, 2: 200.3 });
+  assert.deepEqual(partialMedians(sets, 2), { 1: 100, 2: 200.3, 3: 301 });
+  assert.deepEqual(partialMedians([[[4, 402.123456789]]], 1), { 4: 402.1235 });
+  assert.deepEqual(partialMedians([]), {});
 });

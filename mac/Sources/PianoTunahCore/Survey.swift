@@ -113,6 +113,8 @@ public enum Survey {
         public var pitch: [Double] = []
         /// Estimates of B so far.
         public var bs: [Double] = []
+        /// The partials of each fit in ``bs``, saved with B (JS: ps).
+        public var ps: [[Analyzer.PartialPoint]] = []
         /// How long the key has rung, in milliseconds.
         public var ms: Double = 0
         /// The note died away before the key was done.

@@ -63,11 +63,12 @@ private func sorted(_ s: Set<Int>) -> [Int] { s.sorted() }
 
 @Test func surveyNewKeyState() throws {
     let j = try surveyFixture()["newKeyState"]
-    #expect(j.object?.count == 8, "fields of newKeyState changed")
+    #expect(j.object?.count == 9, "fields of newKeyState changed")
     let sk = Survey.KeyState()
     #expect(sk.waitAttack == j["waitAttack"].bool)
     #expect(sk.pitch == (try #require(j["pitch"].doubles)))
     #expect(sk.bs == (try #require(j["bs"].doubles)))
+    #expect(sk.ps.isEmpty && j["ps"].array?.isEmpty == true)
     #expect(sk.ms == (try number(j["ms"])))
     #expect(sk.lost == j["lost"].bool)
     #expect(j["heard"].isNull && sk.heard == nil)

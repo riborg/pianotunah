@@ -67,6 +67,14 @@ public final class Analyzer {
         public var partials: Int
         /// The highest partial found.
         public var maxN: Int
+        /// The partials found (JS: pts).
+        public var points: [PartialPoint]
+    }
+
+    /// A partial found in a fit: its number and frequency in Hz.
+    public struct PartialPoint: Sendable, Equatable {
+        public var n: Int
+        public var frequency: Double
     }
 
     /// Samples per second (JS: sr).
@@ -335,8 +343,23 @@ public final class Analyzer {
         if pts.count < 4 { return nil }
         // NaN passes, as in the JS.
         guard let fit = fitB(pts), !(fit.b <= 0 || fit.b > 0.05) else { return nil }
-        return InharmonicityFit(b: fit.b, f0: fit.f0, partials: pts.count, maxN: pts[pts.count - 1].n)
+        return InharmonicityFit(b: fit.b, f0: fit.f0, partials: pts.count, maxN: pts[pts.count - 1].n,
+                                points: pts.map { PartialPoint(n: $0.n, frequency: $0.f) })
     }
+}
+
+/// The median frequency of each partial found in at least `min` of the fits
+/// (``Analyzer/InharmonicityFit/points``), to seven significant digits, by
+/// partial number. Saved with B so the partial model can be checked against
+/// real strings (JS: partialMedians).
+public func partialMedians(_ sets: [[Analyzer.PartialPoint]], min: Int = 3) -> [Int: Double] {
+    var by: [Int: [Double]] = [:]
+    for pts in sets {
+        for p in pts { by[p.n, default: []].append(p.frequency) }
+    }
+    var out: [Int: Double] = [:]
+    for (n, v) in by where v.count >= min { out[n] = toPrecision(median(v), 7) }
+    return out
 }
 
 /// Least-squares line through (n², (f/n)²): B = slope / intercept and
