@@ -262,6 +262,7 @@ const LOW_OUTLIER = { 40: 4e-4, 41: 4.2e-4, 42: 0.5e-4, 43: 4.1e-4, 44: 4.3e-4 }
     sizeClass: [['upright', 100], ['upright', 110], ['upright', 124], ['upright', 125], ['grand', 169], ['grand', 170], ['grand', 219], ['grand', 220], ['other', 90]]
       .map(([kind, cm]) => ({ kind, cm, cls: theory.sizeClass(kind, cm) })),
     recommendedOverpull: [-15.7, -10, -9.99, 0, 15, NaN].map((cents) => ({ cents, percent: theory.recommendedOverpull(cents) })),
+    overpullCents: [[-20, 25], [-100, 25], [-200, 25], [120, 25], [-200, 0], [NaN, 25], [-60, 50]].map(([before, percent]) => ({ before, percent, cents: theory.overpullCents(before, percent) })),
     octaveStretch: [[3e-4, 8e-4], [1.5e-4, 3e-4], [5e-3, 1.2e-2], [0, 0]].flatMap(([lo, up]) =>
       ['2:1', '4:2', '6:3', '8:4', 'unknown'].map((type) => ({ Blow: lo, Bup: up, type, cents: theory.octaveStretch(lo, up, type) }))),
     partialFreq: [[440, 4e-4, 1], [440, 4e-4, 4], [27.5, 5.6e-4, 6], [4186, 0.016, 2]].map(([f1, B, n]) => ({ f1, B, n, freq: partialFreq(f1, B, n) })),

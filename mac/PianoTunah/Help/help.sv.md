@@ -22,7 +22,7 @@ I basen mäts delton 6, 4 eller 2: grundtonen är svag och laptopmikrofoner hör
 
 **Auto och Lås:** Auto hittar tangenten ur ljudet. Tangenter som mätts i omgången känns igen där de låter, även långt från målet. En omätt tangent mitt emellan två toner: klicka på den på klaviaturen så låses den.
 
-**Överdrag:** vid uppdragning sjunker redan stämda strängar när belastningen ökar. Med 25 % stäms en ton som låg −20 cent till +5. Vid A4 = … Hz föreslår appen ett överdrag när mitten av pianot är mätt.
+**Överdrag:** vid uppdragning sjunker redan stämda strängar när belastningen ökar. Med 25 % stäms en ton som låg −20 cent till +5. Överdraget går högst 25 cent förbi målet; ett piano som ligger lägre dras upp i mer än en omgång. Vid A4 = … Hz föreslår appen ett överdrag när mitten av pianot är mätt.
 
 **Strobe:** en ring per deltons bakom visaren, numrerad i högra änden: innerst den uppmätta, sedan de två oktaverna ovanför. Stilla = rent, snurrar medurs = för högt. Står den inre ringen still men de andra snurrar, avviker strängens inharmonicitet från modellen; mät dess inharmonicitet under *Deltoner mot mål*.
 

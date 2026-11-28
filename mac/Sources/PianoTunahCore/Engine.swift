@@ -208,11 +208,9 @@ public final class Engine {
     }
 
     /// Overpull: tune past the target by a share of how far off the key
-    /// started.
+    /// started, at most ``overpullMax`` cents.
     public func goal(_ k: Int) -> Double {
-        let b = beforeDev(k)
-        let p = orDefault(settings.overpull, 0)
-        return b.isFinite && p != 0 ? (-p / 100) * b : 0
+        overpullCents(beforeDev(k), orDefault(settings.overpull, 0))
     }
 
     public func statusDev(_ k: Int) -> Double {
@@ -284,10 +282,11 @@ public final class Engine {
         let p = recommendedOverpull(m)
         var a = RefOffset(m: m, hz: ref * pow(2, m / 1200), p: p)
         if p != 0 {
-            let o = (-p / 100) * m
+            let o = overpullCents(m, p)
             a.o = o
             a.ohz = ref * pow(2, o / 1200)
             a.big = m < -25
+            a.capped = abs((p / 100) * m) > overpullMax
         }
         return .off(a)
     }

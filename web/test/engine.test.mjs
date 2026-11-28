@@ -128,6 +128,12 @@ test('deviations: now, before, overpull goal and status', () => {
   near(e.beforeDev(49), -20, 1e-9, 'before');
   near(e.goal(49), 5, 1e-9, 'goal: 25 % of 20 cents flat');
   near(e.statusDev(49), -0.5, 1e-9, 'status');
+  // The overpull stops at 25 cents past the target, both ways.
+  e.tuning.keys[49].bhz = hzAt(49, -200);
+  near(e.goal(49), 25, 1e-9, 'goal capped: 200 cents flat');
+  e.tuning.keys[49].bhz = hzAt(49, 120);
+  near(e.goal(49), -25, 1e-9, 'goal capped: 120 cents sharp');
+  e.tuning.keys[49].bhz = hzAt(49, -20);
   assert.equal(e.statusClass(e.statusDev(49)), 'good');
   assert.ok(Number.isNaN(e.curDev(50)));
   assert.equal(e.goal(50), 0);
@@ -178,6 +184,10 @@ test('the middle before tuning: ref advice, pitch advice, overpull, fitting the 
 
   ({ e } = setup(piano({ refA4: 442 }, { keys: keys(-30, [40, 41, 42]) })));
   assert.equal(e.refAdvice().big, true);
+  assert.equal(e.refAdvice().capped, false);
+  ({ e } = setup(piano({}, { keys: keys(-200, [40, 41, 42]) })));
+  near(e.refAdvice().o, 25, 1e-9, 'overpulled shift capped');
+  assert.equal(e.refAdvice().capped, true);
   ({ e } = setup(piano({}, { keys: keys(6, [40, 41, 42]) })));
   assert.deepEqual({ ...e.refAdvice(), m: 0, hz: 0 }, { kind: 'off', m: 0, hz: 0, p: 0 }); // sharp: no overpull
   assert.equal(e.pitchAdvice().off, false);
