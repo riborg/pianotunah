@@ -5,3 +5,4 @@ pianotunah-bin
 /compose.override.yaml
 *.wav
 .vscode/
+.whatsnext/sessions/
