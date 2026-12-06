@@ -63,7 +63,7 @@ check "items" "$(xpath "count($item)")" "1"
 check "sparkle:version" "$(xpath "string($item/*[local-name()='version'])")" "$(plist_value "$info" CFBundleVersion)"
 check "sparkle:shortVersionString" "$(xpath "string($item/*[local-name()='shortVersionString'])")" "$version"
 check "sparkle:minimumSystemVersion" "$(xpath "string($item/*[local-name()='minimumSystemVersion'])")" "$minimum_system"
-check "sparkle:releaseNotesLink" "$(xpath "string($item/*[local-name()='releaseNotesLink'])")" "$base/tag/$TAG"
+check "release notes" "$(xpath "count($item/description[contains(., 'Changes')])")" "1"
 check "enclosure url" "$(xpath "string($enclosure/@url)")" "$base/download/$TAG/PianoTunah.zip"
 check "enclosure length" "$(xpath "string($enclosure/@length)")" "$(wc -c < "$zip" | tr -d ' ')"
 signature=$(xpath "string($enclosure/@*[local-name()='edSignature'])")
