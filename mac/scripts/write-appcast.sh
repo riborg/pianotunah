@@ -36,8 +36,10 @@ base="https://github.com/$REPO/releases"
 # The release notes go into the appcast, so the update dialog shows only the
 # commits since the previous tag and not the whole GitHub page. Subjects are
 # escaped for HTML; "]]>" cannot occur after that.
-prev=$(git -C "$mac_dir" describe --tags --abbrev=0 "$TAG^" 2>/dev/null || true)
-subjects=$(git -C "$mac_dir" log --no-merges --pretty='%s' "${prev:+$prev..}$TAG" |
+# (dry-run.sh uses a tag that does not exist; the notes then come from HEAD.)
+git -C "$mac_dir" rev-parse -q --verify "refs/tags/$TAG" > /dev/null && tip=$TAG || tip=HEAD
+prev=$(git -C "$mac_dir" describe --tags --abbrev=0 "$tip^" 2>/dev/null || true)
+subjects=$(git -C "$mac_dir" log --no-merges --pretty='%s' "${prev:+$prev..}$tip" |
     sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's|^|<li>|' -e 's|$|</li>|')
 notes="<h3>Changes${prev:+ since $prev}</h3>"
 if [[ -n "$subjects" ]]; then notes="$notes<ul>$subjects</ul>"; else notes="$notes<p>No changes.</p>"; fi
