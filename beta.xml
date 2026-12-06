@@ -4,13 +4,16 @@
     <title>Piano Tunah</title>
     <link>https://github.com/riborg/pianotunah</link>
     <item>
-      <title>1.15.1</title>
-      <pubDate>Sun, 06 Dec 2026 09:23:23 +0000</pubDate>
-      <sparkle:version>363.99</sparkle:version>
-      <sparkle:shortVersionString>1.15.1</sparkle:shortVersionString>
+      <title>1.15.2-beta.1</title>
+      <pubDate>Sun, 06 Dec 2026 12:01:13 +0000</pubDate>
+      <sparkle:version>370.31</sparkle:version>
+      <sparkle:shortVersionString>1.15.2-beta.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/riborg/pianotunah/releases/tag/v1.15.1</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/riborg/pianotunah/releases/download/v1.15.1/PianoTunah.zip" length="3372891" type="application/octet-stream" sparkle:edSignature="ivjBCmO1g1c7C5lHsAQrSkHtcR7gJTor8Pv0m9cRYB181wVdHReHC3/L+gz/So0GlxkVo7ydXLFFZ0rWqPDJBw=="/>
+      <description><![CDATA[<h3>Changes since v1.15.1</h3><ul><li>Take the appcast notes from HEAD when the tag does not exist</li>
+<li>Add a script that compares partial models on saved partialHz (#38)</li>
+<li>Show only the release notes in the Sparkle update dialog</li>
+<li>Set up whatsnext and plan P-1 to P-3</li></ul>]]></description>
+      <enclosure url="https://github.com/riborg/pianotunah/releases/download/v1.15.2-beta.1/PianoTunah.zip" length="3372877" type="application/octet-stream" sparkle:edSignature="yoNtoJnpDrbgdGEMJi/GoiKEh5HhXbQcBmzYQGeMIYZUswWJ9RGtBNBHVC2V/vWvxoIJLpONmXQeWMaM9i98AA=="/>
     </item>
   </channel>
 </rss>
