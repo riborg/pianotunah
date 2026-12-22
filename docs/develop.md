@@ -79,6 +79,8 @@ GitHub Actions runs CI and publishes `ghcr.io/riborg/pianotunah` with the tags `
 
 Moving an existing tag triggers the release again and overwrites `latest`. Disable the Release workflow first.
 
+The Mac app's build number counts the commits up to the tag. A tag on a commit that already has a release gets the same number, so Sparkle sees no update. To rebuild with a newer Go patch, make a commit first.
+
 ### The Mac app
 
 The Mac app updates itself from GitHub Releases with Sparkle ([docs/macos-port.md](macos-port.md), step 6). A release goes like this:

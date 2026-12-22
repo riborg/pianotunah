@@ -80,6 +80,8 @@ GitHub Actions kör CI och publicerar `ghcr.io/riborg/pianotunah` med taggarna `
 
 Att flytta en befintlig tagg startar releasen igen och skriver över `latest`. Stäng av Release-arbetsflödet först.
 
+Mac-appens byggnummer räknar commits fram till taggen. En tagg på en commit som redan har en release får samma nummer, så Sparkle ser ingen uppdatering. För att bygga om med en nyare Go-patch: gör en commit först.
+
 ### Mac-appen
 
 Mac-appen uppdaterar sig själv från GitHub Releases med Sparkle ([docs/macos-port.sv.md](macos-port.sv.md), steg 6). En release går till så här:
